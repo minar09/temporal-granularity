@@ -1,0 +1,55 @@
+# ============================================================================
+# COHERENT, TESTED dependency set — keep the ML-core pins in lockstep (matches the
+# Dockerfile). These keep getting drifted upward and breaking Re-DMD:
+#   - transformers>=4.47 REMOVES DistributedTensorGatherer -> videoalign import fails
+#     (the recurring crash). 4.45.2 has it AND Qwen2-VL (>=4.45).
+#   - trl>=1.x needs transformers>=4.56 -> conflicts with 4.45.2. Use trl 0.8.6.
+#   - huggingface_hub must be <1.0 for transformers 4.45.2.
+#   - numpy must stay <2 (1.x ABI) or C-ext libs can segfault.
+#   - torchao needs torch.int1 (torch>=2.6); this stack is torch 2.5.1 -> keep OFF.
+# After ANY pip install: python scripts/check_reward_model.py
+# ============================================================================
+torch==2.5.1
+torchvision==0.20.1
+transformers==4.45.2
+tokenizers>=0.20.3,<0.21
+accelerate==0.34.0
+trl==0.8.6
+peft==0.11.1
+huggingface_hub[cli]>=0.23.2,<1.0
+numpy==1.24.4
+diffusers==0.31.0
+datasets
+pandas
+opencv-python>=4.9.0.80
+tqdm
+imageio
+imageio-ffmpeg
+moviepy
+easydict
+ftfy
+dashscope
+wandb
+wandb[media]
+omegaconf
+einops
+av==13.1.0
+open_clip_torch
+starlette
+pycocotools
+lmdb
+matplotlib
+sentencepiece
+pydantic==2.10.6
+scikit-image
+dominate
+onnx
+onnxruntime
+onnxscript
+onnxconverter_common
+flask
+flask-socketio
+ninja
+# torchao: DISABLED — needs torch.int1 (torch>=2.6); this stack is torch 2.5.1.
+# Re-enable ONLY if you move to torch>=2.6 (then re-verify the whole chain).
+# torchao

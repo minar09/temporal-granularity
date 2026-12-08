@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Temporal Block Size in DMD Fine-Tuning of a Causal Image-to-Video Model: Findings and Failures with a Fixed Camera"
+type: software
+repository-code: "https://github.com/minar09/temporal-granularity"
+license: Apache-2.0
+authors:
+  - family-names: Minar
+    given-names: Matiur Rahman
+    affiliation: Sogang University
+  - family-names: Park
+    given-names: Unsang
+    affiliation: Sogang University
+preferred-citation:
+  type: article
+  title: "Temporal Block Size in DMD Fine-Tuning of a Causal Image-to-Video Model: Findings and Failures with a Fixed Camera"
+  authors:
+    - family-names: Minar
+      given-names: Matiur Rahman
+    - family-names: Park
+      given-names: Unsang
+  status: submitted

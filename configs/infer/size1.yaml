@@ -1,0 +1,72 @@
+# Inference at block size 1.
+generator_ckpt: checkpoints/framewise/causal_ode.pt
+generator_fsdp_wrap_strategy: size
+real_score_fsdp_wrap_strategy: size
+fake_score_fsdp_wrap_strategy: size
+real_name: Wan2.1-T2V-14B
+text_encoder_fsdp_wrap_strategy: size
+denoising_step_list:
+- 1000
+- 500
+denoising_step_list_first_chunk:
+- 1000
+- 750
+- 500
+- 250
+warp_denoising_step: true
+ts_schedule: false
+num_train_timestep: 1000
+timestep_shift: 5.0
+guidance_scale: 5.0
+denoising_loss_type: flow
+mixed_precision: true
+seed: 0
+wandb_host: https://api.wandb.ai
+wandb_key: '{your key}'
+wandb_entity: '{your entity}'
+wandb_project: '{your project}'
+sharding_strategy: hybrid_full
+lr: 2.0e-06
+lr_critic: 4.0e-07
+beta1: 0.0
+beta2: 0.999
+beta1_critic: 0.0
+beta2_critic: 0.999
+batch_size: 1
+ema_weight: 0.99
+ema_start_step: 200
+total_batch_size: 8
+log_iters: 250
+negative_prompt: 色调艳丽，过曝，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走, solid water, metallic water, water stagnation, color drift, water flow drift, water color drift, water surface drift, scene drift, background drift, frozen motion, camera movement, zooming, panning, camera drift, visual artifacts, camera, tripod,  ground artifacts, anomalous textures, unrealistic round shaped pattern, localized distortions, unnatural water, unnatural waves, unnatural flow, unnatural motion, unnatural physics, unnatural dynamics, unnatural fluidity, unnatural surface, unnatural reflections, unnatural refractions, unnatural transparency, unnatural opacity, unnatural viscosity, unnatural turbulence, unnatural splashes, unnatural ripples, unnatural foam, unnatural spray, unnatural mist, unnatural droplets, human, animal, repetitive round textures, pond effects, low dynamic degree, unnatural color, unnatural lighting, unnatural shadows, unnatural highlights, unnatural contrast, unnatural saturation, unnatural hue, unnatural brightness, unnatural darkness, unnatural exposure, unnatural noise, unnatural grain, unnatural blur, unnatural sharpness, unnatural clarity, unnatural detail, unnatural texture, unnatural pattern, unnatural composition
+dfake_gen_update_ratio: 5
+image_or_video_shape:
+- 1
+- 21
+- 16
+- 60
+- 104
+distribution_loss: dmd
+trainer: score_distillation
+gradient_checkpointing: true
+num_frame_per_block: 1
+independent_first_frame: true
+load_raw_video: false
+model_kwargs:
+  timestep_shift: 5.0
+  sink_size: 3
+  local_attn_size: 21
+  relativistic_rope: true
+  ema_sink: true
+  compression_alpha: 0.99
+kv_flush_period: 0
+kv_flush_keep_frames: 6
+region:
+  lowfreq: true
+  lowfreq_sigma: 1.5
+  strength: 0.6
+  reference: anchor
+  erode: 1
+  feather: 2.0
+  threshold: 0.4
+  freeze_cache: false
+data_path: prompts/vidprom_filtered_extended.txt
