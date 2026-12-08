@@ -277,7 +277,7 @@ def psnr_of(a, b):
 def appearance(video_path, photo_path, S, lpips_model):
     """Per late frame, on the shared still region S: displacement from the photo (orb), raw PSNR,
     PSNR after removing the mean color (psnr_off), PSNR after a per-channel least-squares gain and
-    offset (psnr_aff, Eq. 3), mean Lab differences and CIE76 error (dE), edge strength relative to
+    offset (psnr_aff, Eq. 4), mean Lab differences and CIE76 error (dE), edge strength relative to
     the photo (grad), and LPIPS (AlexNet, spatial, averaged over S). ``lpips_model`` is
     ``lpips.LPIPS(net='alex', spatial=True)`` from lpips==0.1.4. Record format of
     data/scores/common_frames/<dur>/<NN>_<config>.json."""
